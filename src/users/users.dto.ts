@@ -1,14 +1,26 @@
-import { IsString, IsNumber, IsOptional } from 'class-validator';
+import { IsString, IsEmail, IsOptional, IsBoolean, IsEnum, MinLength } from 'class-validator';
+import { ROLE } from './user.entity';
 
 export class CreateUserDto {
     @IsString()
     name: string;
 
-    @IsString()
-    designation: string;
+    @IsEmail()
+    email: string;
 
-    @IsNumber()
-    salary: number;
+    @IsString()
+    @MinLength(8)
+    password: string;
+
+    @IsString()
+    image: string;
+
+    @IsOptional()
+    @IsBoolean()
+    is_active?: boolean;
+
+    @IsEnum(ROLE)
+    role: ROLE;
 }
 
 export class UpdateUserDto {
@@ -17,10 +29,23 @@ export class UpdateUserDto {
     name?: string;
 
     @IsOptional()
-    @IsString()
-    designation?: string;
+    @IsEmail()
+    email?: string;
 
     @IsOptional()
-    @IsNumber()
-    salary?: number;
+    @IsString()
+    @MinLength(8)
+    password?: string;
+
+    @IsOptional()
+    @IsString()
+    image?: string;
+
+    @IsOptional()
+    @IsBoolean()
+    is_active?: boolean;
+
+    @IsOptional()
+    @IsEnum(ROLE)
+    role?: ROLE;
 }

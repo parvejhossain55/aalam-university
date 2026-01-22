@@ -1,5 +1,11 @@
 import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
+export enum ROLE {
+  STUDENT = 'STUDENT',
+  INSTRUCTOR = 'INSTRUCTOR',
+  ADMIN = 'ADMIN',
+}
+
 @Entity()
 export class User {
   @PrimaryGeneratedColumn()
@@ -8,9 +14,22 @@ export class User {
   @Column()
   name: string;
 
-  @Column()
-  designation: string;
+  @Column({ unique: true })
+  email: string;
 
-  @Column('decimal')
-  salary: number;
+  @Column()
+  password: string;
+
+  @Column()
+  image: string;
+
+  @Column({ default: true })
+  is_active: boolean;
+
+  @Column({
+    type: 'enum',
+    enum: ROLE,
+    default: ROLE.STUDENT,
+  })
+  role: ROLE;
 }
