@@ -29,7 +29,7 @@ import { AuthModule } from './auth/auth.module';
         password: configService.get('DB_PASSWORD'),
         database: configService.get('DB_NAME'),
         entities: [User],
-        synchronize: false, // Disabled for production; use migrations
+        synchronize: true, // Temporarily enabled to update schema with new columns
         migrations: ['dist/migrations/*.js'],
       }),
       inject: [ConfigService],

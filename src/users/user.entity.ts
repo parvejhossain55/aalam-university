@@ -32,4 +32,13 @@ export class User {
     default: ROLE.STUDENT,
   })
   role: ROLE;
+
+  @Column({ nullable: true })
+  refreshToken: string;
+
+  @Column({ nullable: true })
+  resetToken: string;
+
+  @Column({ type: 'timestamp', nullable: true })
+  resetTokenExpiry: Date;
 }
